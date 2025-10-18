@@ -1,0 +1,76 @@
+<script setup>
+import { ref, onMounted } from 'vue'
+import axios from "axios";
+
+import usePosts from "@/composables/posts.js";
+
+const {posts,getPosts, deletePost} = usePosts();
+
+onMounted(getPosts);
+
+</script>
+
+<template>
+  <div class="grid grid-cols-1 bg-gray-100 gap-2 mt-2 p-4">
+    <h1>Posts</h1>
+
+    <router-link class="w-40 bg-blue-500 text-white rounded px-4 py-2" :to="{name: 'posts.create'}">Create Post</router-link>
+<!--    <router-link to="/test">Click</router-link>-->
+<!--        {{posts}}-->
+
+    <table class="min-w-full divide-y divide-gray-300">
+      <thead class="bg-gray-50">
+      <tr class="hover:bg-gray-300">
+        <th scope="col" class="px-6 py-3 text-start text-sm uppercase">#</th>
+        <th scope="col" class="px-6 py-3 text-start text-sm uppercase">Id</th>
+        <th scope="col" class="px-6 py-3 text-start text-sm uppercase">User</th>
+        <th scope="col" class="px-6 py-3 text-start text-sm uppercase">Title</th>
+        <th scope="col" class="px-6 py-3 text-start text-sm uppercase">Date</th>
+        <th scope="col" class="px-6 py-3 text-start text-sm uppercase">Edit</th>
+        <th scope="col" class="px-6 py-3 text-start text-sm uppercase">Delete</th>
+      </tr>
+      </thead>
+
+      <tbody class="divide-y divide-gray-200 bg-white">
+      <tr class="hover-me" v-for="(post,index) in posts" :key="post.id">
+        <td class="px-6 py-3 text-start text-sm uppercase">{{ index + 1}}</td>
+        <td class="px-6 py-3 text-start text-sm uppercase">{{ post.id }}</td>
+        <td class="px-6 py-3 text-start text-sm uppercase">aotmick</td>
+        <td class="px-6 py-3 text-start text-sm uppercase">{{ post.title }}</td>
+        <td class="px-6 py-3 text-start text-sm uppercase">{{ post.created_at }}</td>
+        <td ><router-link :to="{name: 'posts.edit', params: {id: post.id} }"  class="bg-yellow-500 text-white px-4 py-2 rounded font-bold hover:bg-yellow-700">Edit</router-link></td>
+        <td ><button @click="deletePost(post.id)" class="bg-red-500 text-white px-4 py-2 rounded font-bold hover:bg-red-700">Delete</button></td>
+      </tr>
+      </tbody>
+
+    </table>
+    <!--    <button class="bg-blue-500 text-white hover:bg-blue-700 rounded px-4 py-2">-->
+    <!--      Create-->
+    <!--    </button>-->
+  </div>
+</template>
+
+
+<style scoped>
+.hover-me:hover {
+  background: #b9a6a6;
+}
+</style>
+
+
+
+
+
+
+
+<!--<script setup></script>-->
+
+<!--<template>-->
+<!--  <h1>You did it!</h1>-->
+<!--  <p>-->
+<!--    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the-->
+<!--    documentation-->
+<!--  </p>-->
+<!--</template>-->
+
+<!--<style scoped></style>-->
